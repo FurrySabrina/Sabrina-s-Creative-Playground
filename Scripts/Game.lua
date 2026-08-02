@@ -22,6 +22,6 @@ function Game.server_onPlayerJoined( self, player, isNewPlayer )
 end
 
 function Game.sv_createPlayerCharacter( self, world, x, y, player, params )
-    local character = sm.character.createCharacter( player, world, sm.vec3.new( 32, 32, 5 ), 0, 0 )
+    local character = sm.character.createCharacter( player, world, sm.vec3.new( 0, 0, 5 ), 0, 0 )
 	player:setCharacter( character )
 end
