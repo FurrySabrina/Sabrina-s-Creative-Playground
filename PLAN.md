@@ -1,0 +1,1 @@
+- [ ] Working command manager for easy command configurations.

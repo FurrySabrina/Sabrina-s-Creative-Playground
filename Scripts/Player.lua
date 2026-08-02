@@ -1,3 +1,4 @@
+---@class PlayerClass
 Player = class( nil )
 
 function Player.server_onCreate( self )
