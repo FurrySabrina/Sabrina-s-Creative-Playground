@@ -1,6 +1,7 @@
 # TODO's For the project
 
 - [x] Create a command manager for easy command configurations.
+- [ ] Create a cloud manager for good looking clouds.
 - [ ] Create a world manager to manage having mutiple worlds in one save.
     - [ ] customizable procedurally generated world
     - [ ] add vanilla creative world
