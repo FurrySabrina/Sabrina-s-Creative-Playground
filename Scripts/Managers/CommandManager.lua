@@ -1,4 +1,9 @@
-CommandManager = class()
+CommandManager = {}
+
+local colors = {
+    error = "#C70000",
+    edited = "#14b514"
+}
 
 ---------------------------------------------------------------------
 
@@ -25,7 +30,27 @@ local function separateParams(params)
     return commandName, commandParams
 end
 
+local function convertFloatToTime(float)
+    float = (float % 1.0) + 1e-7
+    local totalseconds = math.floor(float * 86400)
+    local hour = math.floor(totalseconds / 3600)
+    local minute = math.floor((totalseconds % 3600) / 60)
+    local isPM = hour >= 12
+    local period = isPM and "PM" or "AM"
+    local displayHour = hour % 12
+    if displayHour == 0 then
+        displayHour = 12
+    end
+    return string.format("%d:%02d %s", displayHour, minute, period)
+end
+
 ---------------------------------------------------------------------
+
+local TIME_STRINGS = {
+    day = 0.475,
+    night = 0.85,
+    midnight = 0
+}
 
 local commands = {
     setTime = {
@@ -36,14 +61,39 @@ local commands = {
                 required = true
             }
         },
-        caller = function(params)
-            print("caller", params)
-        end,
-        server = function(params, caller)
-            print("server", params, caller)
-        end,
         client = function(params, caller)
-            print("client", params, caller)
+            local timeString = params[1]
+            local callerName = caller.name
+            local timeNumber = tonumber(timeString)
+            local callerClient = caller == sm.localPlayer.getPlayer()
+            if timeNumber then
+                local time = sm.util.clamp(timeNumber, 0, 1)
+                sm.game.setTimeOfDay(time)
+
+                if not callerClient then
+                    sm.gui.chatMessage(string.format("#ff8000%s#eeeeee set the time of day to %s%s",
+                        callerName,
+                        colors.edited,
+                        convertFloatToTime(time)
+                    ))
+                end
+                return
+            end
+            local lookupTime = TIME_STRINGS[string.lower(timeString)]
+            if lookupTime then
+                sm.game.setTimeOfDay(lookupTime)
+
+                if not callerClient then
+                    sm.gui.chatMessage(string.format("#ff8000%s#eeeeee set the time of day to %s%s (%s)",
+                        callerName,
+                        colors.edited,
+                        string.lower(timeString),
+                        convertFloatToTime(lookupTime)
+                    ))
+                end
+                return
+            end
+            sm.gui.chatMessage(colors.error .. "Invalid time parameter")
         end
     }
 }

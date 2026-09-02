@@ -1,5 +1,6 @@
 dofile("$SURVIVAL_DATA/Scripts/util.lua")
 dofile("$CONTENT_DATA/Scripts/Managers/CommandManager.lua")
+dofile("$CONTENT_DATA/Scripts/Managers/CloudManager.lua")
 ---@class GameClass
 ---@field sv table
 ---@field cl table
@@ -16,6 +17,7 @@ function Game.server_onCreate(self)
         self.sv.saved.world = sm.world.createWorld("$CONTENT_DATA/Scripts/Worlds/Procedural.lua", "World")
         self.storage:save(self.sv.saved)
     end
+
 end
 
 function Game.server_onPlayerJoined(self, player, isNewPlayer)
@@ -34,11 +36,9 @@ function Game.sv_createPlayerCharacter(self, world, x, y, player, params)
 end
 
 function Game.client_onCreate(self)
-    sm.game.setTimeOfDay(0.125)
+    sm.game.setTimeOfDay(0.75)
     CommandManager.registerCommands()
 end
-
-sm.game.setTimeOfDay(0.75)
 
 --------------------------------------------------------------------------------------------------
 
