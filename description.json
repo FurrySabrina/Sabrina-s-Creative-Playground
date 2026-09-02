@@ -1,9 +1,17 @@
 {
-    "allow_add_mods": true,
-    "custom_icons": false,
-    "description": "A better creative mode for Scrap Mechanic. This is a work in progress, so expect some changes and updates as I continue to develop it.",
-    "localId": "d1e25845-f832-434b-a19e-9ce4f0669840",
-    "name": "Sabrina's Creative Overhaul",
-    "type": "Custom Game",
-    "version": 1
+	"allow_add_mods" : true,
+	"custom_icons" : false,
+	"dependencies" : 
+	[
+		{
+			"fileId" : 3390916442,
+			"localId" : "51b51b9a-d01b-4300-94ac-c60c654d289b",
+			"name" : "Debug Draw Reimplemented"
+		}
+	],
+	"description" : "A better creative mode for Scrap Mechanic. This is a work in progress, so expect some changes and updates as I continue to develop it.",
+	"localId" : "d1e25845-f832-434b-a19e-9ce4f0669840",
+	"name" : "Sabrina's Creative Overhaul",
+	"type" : "Custom Game",
+	"version" : 1
 }
