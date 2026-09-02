@@ -47,9 +47,16 @@ end
 ---------------------------------------------------------------------
 
 local TIME_STRINGS = {
-    day = 0.475,
-    night = 0.85,
-    midnight = 0
+    -- Core Day/Night Cycle
+    midnight  = 0.0,   -- Deepest night (pitch black sky, overhead stars)
+    dawn      = 0.175, -- Sunrise (long warm shadows, golden sky horizon)
+    morning   = 0.3,   -- Early sunlight (bright, soft directional light)
+    noon      = 0.5,   -- Peak daylight (sun directly overhead, minimal shadows)
+    day       = 0.5,   -- Alias for noon
+    afternoon = 0.65,  -- Mellow sunlight (casting westward shadows)
+    dusk      = 0.75,  -- Sunset (deep orange glow, rapid light drop)
+    evening   = 0.8,   -- Early twilight (blue hour, sky darkening)
+    night     = 0.875  -- Full night (moon lit, terrain dark)
 }
 
 local commands = {
@@ -71,7 +78,7 @@ local commands = {
                 sm.game.setTimeOfDay(time)
 
                 if not callerClient then
-                    sm.gui.chatMessage(string.format("#ff8000%s#eeeeee set the time of day to %s%s",
+                    sm.gui.chatMessage(string.format("#ff8000%s:#eeeeee set the time of day to %s%s",
                         callerName,
                         colors.edited,
                         convertFloatToTime(time)
@@ -84,7 +91,7 @@ local commands = {
                 sm.game.setTimeOfDay(lookupTime)
 
                 if not callerClient then
-                    sm.gui.chatMessage(string.format("#ff8000%s#eeeeee set the time of day to %s%s (%s)",
+                    sm.gui.chatMessage(string.format("#ff8000%s:#eeeeee set the time of day to %s%s (%s)",
                         callerName,
                         colors.edited,
                         string.lower(timeString),
